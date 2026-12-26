@@ -390,9 +390,7 @@ def render_predictions_dashboard(df: pd.DataFrame,
             ### ML Churn Prediction Model
             
             **Algorithm:** Gradient Boosting Classifier
-            - State-of-the-art for tabular data
-            - 87%+ AUC-ROC on typical datasets
-            - Trained on 1000+ historical customers
+            - Scores depend on your data and are shown when you train the model
             
             **Features:** 50+ engineered features
             - Domain features (business logic)

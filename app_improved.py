@@ -475,14 +475,8 @@ def render_home_page():
     
     with st.expander("How accurate are the predictions?"):
         st.markdown("""
-        Our ML model achieves **87%+ AUC-ROC** accuracy on typical datasets.
-        This means:
-        - High confidence in predictions
-        - Reliable identification of at-risk customers
-        - Better than random guessing (50%)
-        - Validated with cross-validation
-        
-        Accuracy depends on data quality and completeness.
+        It depends on your data. `scripts/train_churn_model.py` compares five models
+        with cross-validation, so you can see the scores for your own file.
         """)
     
     with st.expander("Can I export the results?"):
@@ -555,8 +549,7 @@ def render_no_predictions_page():
             st.markdown("""
             The ML model uses:
             - **50+ engineered features** from your data
-            - **Gradient Boosting** (state-of-the-art)
-            - **87%+ accuracy** on typical datasets
+            - **Gradient boosting**
             - **5-fold cross-validation** for reliability
             
             See `ML_IMPROVEMENTS.md` for details.

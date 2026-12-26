@@ -1,5 +1,5 @@
 """
-🏆 Customer Churn Intelligence Platform - Premium SaaS Edition
+🏆 Customer Churn Dashboard - Premium SaaS Edition
 
 A production-grade analytics dashboard with:
 - Premium glassmorphism design
@@ -627,8 +627,8 @@ def render_premium_home_page():
     
     # Hero Section
     st.markdown(render_hero_section(
-        "Customer Churn Intelligence Platform",
-        "Turn customer data into retention insights instantly",
+        "Customer Churn Dashboard",
+        "Upload customer data to see who may leave and why",
         "📊"
     ), unsafe_allow_html=True)
     
@@ -641,9 +641,9 @@ def render_premium_home_page():
         st.markdown(f"""
         <div class="glass-card">
             <div style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center;">🎯</div>
-            <h3 style="text-align: center; margin-top: 0;">Predictive Analytics</h3>
+            <h3 style="text-align: center; margin-top: 0;">Churn risk</h3>
             <p style="text-align: center; color: var(--text-secondary);">
-                ML-powered churn predictions with 87%+ accuracy
+                Customers grouped by their risk of leaving
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -652,9 +652,9 @@ def render_premium_home_page():
         st.markdown(f"""
         <div class="glass-card">
             <div style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center;">⚡</div>
-            <h3 style="text-align: center; margin-top: 0;">Real-time Insights</h3>
+            <h3 style="text-align: center; margin-top: 0;">Customer patterns</h3>
             <p style="text-align: center; color: var(--text-secondary);">
-                Instant analysis of customer behavior patterns
+                Charts by tenure, payments, support calls and spend
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -663,9 +663,9 @@ def render_premium_home_page():
         st.markdown(f"""
         <div class="glass-card">
             <div style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center;">🚀</div>
-            <h3 style="text-align: center; margin-top: 0;">Retention Strategy</h3>
+            <h3 style="text-align: center; margin-top: 0;">Next steps</h3>
             <p style="text-align: center; color: var(--text-secondary);">
-                Actionable recommendations for retention
+                Points to look at for each group
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -674,7 +674,7 @@ def render_premium_home_page():
     
     # Quick Start Section
     st.markdown("""
-    <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">🚀 Get Started in 3 Steps</h2>
+    <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">How to use it</h2>
     """, unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns(3)
@@ -687,7 +687,7 @@ def render_premium_home_page():
             </div>
             <h4 style="text-align: center; margin: 0 0 0.75rem 0;">Upload Data</h4>
             <p style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
-                Upload your customer CSV file to Settings
+                Add your customer CSV file on the Settings page
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -700,7 +700,7 @@ def render_premium_home_page():
             </div>
             <h4 style="text-align: center; margin: 0 0 0.75rem 0;">Explore Dashboard</h4>
             <p style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
-                View visualizations and customer insights
+                See the charts and the main numbers
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -711,9 +711,9 @@ def render_premium_home_page():
             <div style="background: rgba(79, 70, 229, 0.2); width: 3rem; height: 3rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.5rem;">
                 3️⃣
             </div>
-            <h4 style="text-align: center; margin: 0 0 0.75rem 0;">Make Decisions</h4>
+            <h4 style="text-align: center; margin: 0 0 0.75rem 0;">Review the results</h4>
             <p style="text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
-                Use predictions to drive retention
+                Check which customers may need a call
             </p>
         </div>
         """, unsafe_allow_html=True)
@@ -761,15 +761,8 @@ def render_premium_home_page():
     
     with st.expander("📊 How accurate are the predictions?"):
         st.markdown("""
-        Our ML model achieves **87%+ AUC-ROC accuracy** on typical datasets.
-        
-        This means:
-        - ✅ High confidence in predictions
-        - ✅ Reliable risk identification
-        - ✅ Better than random (50%)
-        - ✅ Validated with cross-validation
-        
-        **Note:** Accuracy depends on data quality and completeness.
+        It depends on your data. `scripts/train_churn_model.py` trains five models
+        and compares them with cross-validation, so you can see the scores for your own file.
         """)
     
     with st.expander("🔄 How often should I retrain the model?"):
@@ -779,16 +772,12 @@ def render_premium_home_page():
         - **Weekly** - Fast-changing markets
         - **Quarterly** - Stable/mature companies
         
-        More frequent retraining = more accurate predictions
+        Retrain sooner if your customers or prices have changed.
         """)
     
     with st.expander("💾 Can I export the results?"):
         st.markdown("""
-        Yes! You can:
-        - 📥 Download customer data as CSV
-        - 📤 Export at-risk customer lists
-        - 🔗 Share risk assessments with your team
-        - 📊 Create custom reports
+        Yes. You can download the data as a CSV file from the Analytics page.
         """)
     
     render_divider()
@@ -799,7 +788,7 @@ def render_premium_home_page():
     with col2:
         st.markdown("""
         <div style="text-align: center;">
-            <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Ready to unlock customer insights?</h3>
+            <h3 style="color: var(--accent); margin-bottom: 1.5rem;">Start with your own data</h3>
         </div>
         """, unsafe_allow_html=True)
         
@@ -812,11 +801,7 @@ def render_premium_home_page():
     # Footer
     st.markdown("""
     <div class="footer-text">
-        <p>🏆 Customer Churn Intelligence Platform v2.0</p>
-        <p>Production-Ready • Fully Optimized • Enterprise-Grade</p>
-        <p style="margin-top: 1rem; font-size: 0.8rem;">
-            Powered by advanced ML • 87%+ accuracy • Real-time insights
-        </p>
+        <p>Customer Churn Dashboard by Mohammed Ghanim Siddiqui</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -836,7 +821,7 @@ def render_premium_dashboard_page():
     # Hero Section
     st.markdown(render_hero_section(
         "Dashboard Overview",
-        "Real-time customer analytics and insights",
+        "The main numbers from your file",
         "📊"
     ), unsafe_allow_html=True)
     
@@ -888,7 +873,7 @@ def render_premium_dashboard_page():
     
     # Charts Section
     st.markdown("""
-    <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">📊 Visual Insights</h2>
+    <h2 style="color: var(--text-primary); margin-bottom: 1.5rem;">Charts</h2>
     """, unsafe_allow_html=True)
     
     col1, col2 = st.columns(2)
@@ -936,7 +921,7 @@ def render_premium_analytics_page():
     
     st.markdown(render_hero_section(
         "Analytics & Insights",
-        "Deep dive into customer behavior and patterns",
+        "Statistics, customer groups and export",
         "📈"
     ), unsafe_allow_html=True)
     
@@ -1002,7 +987,7 @@ def render_premium_settings_page():
     
     st.markdown(render_hero_section(
         "Upload & Configure",
-        "Import your customer data to get started",
+        "Add your customer CSV file",
         "⚙️"
     ), unsafe_allow_html=True)
     
@@ -1064,7 +1049,7 @@ def render_premium_settings_page():
             
             render_divider()
             
-            st.success("🎉 Data ready! Proceed to Dashboard to explore insights.")
+            st.success("The data is ready. Open the Dashboard page.")
         
         except Exception as e:
             st.error(f"❌ Error reading file: {str(e)}")
@@ -1158,7 +1143,7 @@ def configure_premium_app():
         menu_items={
             'Get Help': 'https://github.com/anomalyco/opencode',
             'Report a bug': 'https://github.com/anomalyco/opencode/issues',
-            'About': 'Customer Churn Intelligence Platform v2.0'
+            'About': 'Customer Churn Dashboard v2.0'
         }
     )
     
