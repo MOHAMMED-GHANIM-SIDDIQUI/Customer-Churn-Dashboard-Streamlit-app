@@ -552,7 +552,7 @@ def render_no_predictions_page():
             - **Gradient boosting**
             - **5-fold cross-validation** for reliability
             
-            See `ML_IMPROVEMENTS.md` for details.
+            See `ml/feature_engineering.py` for the features.
             """)
 
 

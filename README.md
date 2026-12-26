@@ -47,7 +47,6 @@ pages/                one file for each page
 src/                  settings, loading, analytics and charts
 ml/                   features and models
 tests/                16 tests for the analytics
-docs/                 longer notes
 ```
 
 ## Limitations
