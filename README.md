@@ -1,45 +1,45 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MOHAMMED-GHANIM-SIDDIQUI/MOHAMMED-GHANIM-SIDDIQUI/main/assets/churndash-dark.svg"><img src="https://raw.githubusercontent.com/MOHAMMED-GHANIM-SIDDIQUI/MOHAMMED-GHANIM-SIDDIQUI/main/assets/churndash-light.svg" width="100%" alt="Customer churn dashboard"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MOHAMMED-GHANIM-SIDDIQUI/MOHAMMED-GHANIM-SIDDIQUI/main/assets/churndash-dark.svg"><img src="https://raw.githubusercontent.com/MOHAMMED-GHANIM-SIDDIQUI/MOHAMMED-GHANIM-SIDDIQUI/main/assets/churndash-light.svg" width="100%" alt="Churn Dashboard. Customer churn analysis with Python and Streamlit."></picture>
 
-# Customer churn dashboard
+# Customer Churn Dashboard
 
-A Streamlit app that shows which customers are likely to leave. You upload a CSV, and it gives you charts, risk groups and the reasons behind them.
+A Streamlit app for analysing customer churn. It takes a CSV of customer records and shows the main metrics, risk groups and the factors related to churn.
 
-## What is inside
+## Pages
 
-| Page | What you see |
+| Page | Contents |
 | --- | --- |
-| Home | What the app does and how to start |
-| Dashboard | Key numbers, how many customers left, and how risk is spread |
-| Analytics | Statistics, customer segments, insights and an export |
-| Settings | CSV upload and checks on your data |
+| Home | Introduction and instructions |
+| Dashboard | Main metrics, churn rate and distribution of risk |
+| Analytics | Statistics, customer segments, insights and export |
+| Settings | CSV upload and data checks |
 
-## Your data
+## Data format
 
-The CSV needs these columns. To use other names, change them in [`src/config.py`](src/config.py).
+The CSV should contain the columns below. The names can be changed in [`src/config.py`](src/config.py).
 
 ```text
 Customer ID, Age, Gender, Tenure, Support Calls, Payment Delay,
 Subscription Type, Contract Length, Total Spend, Churn
 ```
 
-## Run it
+## Setup
 
 ```bash
 pip install -r requirements.txt
 streamlit run app_premium_saas.py
 ```
 
-Or with Docker:
+With Docker:
 
 ```bash
 docker compose up --build     # then open http://localhost:8501
 ```
 
-## The models
+## Models
 
-[`ml/models_pipeline.py`](ml/models_pipeline.py) trains five models and compares them: logistic regression, random forest, gradient boosting, histogram gradient boosting and AdaBoost. [`ml/feature_engineering.py`](ml/feature_engineering.py) builds the inputs. Train them on your own file with [`scripts/train_churn_model.py`](scripts/train_churn_model.py). The code for a page of predictions, with the ten customers most at risk, is in [`pages/predictions.py`](pages/predictions.py).
+[`ml/models_pipeline.py`](ml/models_pipeline.py) trains and compares five models: logistic regression, random forest, gradient boosting, histogram gradient boosting and AdaBoost. The features are created in [`ml/feature_engineering.py`](ml/feature_engineering.py). To train on your own data, use [`scripts/train_churn_model.py`](scripts/train_churn_model.py). A predictions page that lists the ten customers most at risk is available in [`pages/predictions.py`](pages/predictions.py).
 
-## Folders
+## Project structure
 
 ```text
 app_premium_saas.py   the app
@@ -50,7 +50,7 @@ tests/                16 tests for the analytics
 docs/                 longer notes
 ```
 
-## Limits
+## Limitations
 
-- No customer data is included. Bring your own, or a public churn dataset.
-- The 12-month projection uses fixed growth rates from the settings. It is a "what if", not a forecast.
+- No customer data is included in the repository.
+- The 12-month projection uses fixed growth rates from the settings. It is a simple scenario and not a forecast.
